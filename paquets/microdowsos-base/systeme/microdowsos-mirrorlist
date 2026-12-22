@@ -1,0 +1,5 @@
+# MicrodowsOS : adresse du dépôt de paquets
+# Canal PUBLIC (par défaut) :
+Server = https://os.microdows.fr/repo
+# Canal TEST (machines de Microdows) :
+#Server = http://192.168.1.94:8080

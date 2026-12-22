@@ -1,0 +1,49 @@
+pkgname=microdowsos-base
+pkgver=0.1
+pkgrel=3
+pkgdesc="Fichiers de base de MicrodowsOS"
+arch=('any')
+depends=('microdowsos-keyring')
+license=('custom')
+source=('maj.txt' 'Aiguille.jpeg' 'Peyre.jpeg' 'the White Mountain.jpeg' 'The Lake.jpeg')
+sha256sums=('SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP')
+backup=('etc/pacman.d/microdowsos-mirrorlist')
+
+
+
+package() {
+    # Notes de version
+    install -Dm644 maj.txt "$pkgdir/usr/share/microdowsos/maj.txt"
+
+    # Fonds d'écran
+    install -Dm644 Aiguille.jpeg Peyre.jpeg "the White Mountain.jpeg" "The Lake.jpeg" -t "$pkgdir/usr/share/wallpapers/MicrodowsOS/"
+
+    # Appli Paramètres
+    install -Dm644 "$startdir"/parametres/*.qml -t "$pkgdir/usr/share/microdowsos/parametres/"
+    install -Dm644 "$startdir/systeme/microdowsos-parametres.desktop" -t "$pkgdir/usr/share/applications/"
+
+    # MicrodowsOS Update
+    install -Dm755 "$startdir/systeme/microdowsos-verif-maj" -t "$pkgdir/usr/bin/"
+    install -Dm644 "$startdir/systeme/microdowsos-maj.service" "$startdir/systeme/microdowsos-maj.timer" -t "$pkgdir/usr/lib/systemd/user/"
+    install -d "$pkgdir/usr/lib/systemd/user/timers.target.wants"
+    ln -s ../microdowsos-maj.timer "$pkgdir/usr/lib/systemd/user/timers.target.wants/microdowsos-maj.timer"
+
+    # Barre des tâches
+    install -Dm644 "$startdir/barre/shell.qml" -t "$pkgdir/usr/share/microdowsos/barre/"
+    install -Dm644 "$startdir/systeme/barre-microdowsos.desktop" -t "$pkgdir/etc/xdg/autostart/"
+    install -Dm644 "$startdir/systeme/quickshell-microdowsos.desktop" -t "$pkgdir/usr/share/applications/"
+
+    # Identité de MicrodowsOS
+    install -Dm644 "$startdir/identite/logo.png" "$startdir/identite/silhouette.svg" "$startdir/identite/os-release" -t "$pkgdir/usr/share/microdowsos/"
+    install -Dm644 "$startdir/identite/Weed.jpg" -t "$pkgdir/usr/share/wallpapers/MicrodowsOS/"
+    install -Dm644 "$startdir/identite/kcm-about-distrorc" -t "$pkgdir/etc/xdg/"
+    install -Dm644 "$startdir"/identite/plymouth/* -t "$pkgdir/usr/share/plymouth/themes/microdowsos/"
+    install -Dm644 "$startdir/identite/systemsettings.desktop" "$startdir/identite/kdesystemsettings.desktop" -t "$pkgdir/etc/skel/.local/share/applications/"
+    install -Dm644 "$startdir/systeme/microdowsos-os-release.hook" -t "$pkgdir/usr/share/libalpm/hooks/"
+    install -Dm644 "$startdir/identite/theme-global/metadata.json" -t "$pkgdir/usr/share/plasma/look-and-feel/org.microdowsos.desktop/"
+    install -Dm644 "$startdir/identite/theme-global/contents/layouts/org.kde.plasma.desktop-layout.js" -t "$pkgdir/usr/share/plasma/look-and-feel/org.microdowsos.desktop/contents/layouts/"
+    install -Dm644 "$startdir/identite/kdeglobals" -t "$pkgdir/etc/xdg/"
+    install -Dm644 "$startdir/identite/sddm/microdowsos.conf" -t "$pkgdir/etc/sddm.conf.d/"
+    install -Dm644 "$startdir/identite/sddm/theme.conf.user" -t "$pkgdir/usr/share/sddm/themes/breeze/"
+    install -Dm644 "$startdir/systeme/microdowsos-mirrorlist" -t "$pkgdir/etc/pacman.d/"
+}

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Paramètres
+GenericName=Paramètres de MicrodowsOS
+Comment=Réglages de MicrodowsOS
+Exec=qs -p /usr/share/microdowsos/parametres/shell.qml
+Icon=preferences-system
+Categories=Settings;
+Keywords=réglages;paramètres;settings;

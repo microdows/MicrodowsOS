@@ -1,0 +1,22 @@
+Bienvenue dans MicrodowsOS 0.1 Weed, la toute première bêta publique !
+
+Merci d'être parmi les premiers à essayer MicrodowsOS. Ce projet a commencé
+comme une idée, et c'est aujourd'hui un vrai système, avec sa barre en îlots,
+ses Paramètres, son installateur et ses mises à jour.
+
+Dans cette version :
+- La barre des tâches MicrodowsOS, avec le menu Démarrer et les notifications
+- L'appli Paramètres et MicrodowsOS Update
+- L'installation seule ou à côté de Windows
+- Un écran de connexion aux couleurs de Weed
+- Des paquets signés, pour des mises à jour sûres
+
+C'est une bêta : il reste des bugs, et vos retours aideront à les corriger.
+Les prochaines mises à jour arriveront ici, toutes seules. Elles apporteront
+des corrections, mais aussi des nouveautés, comme une page Wi-Fi propre
+à MicrodowsOS dans les Paramètres.
+
+(PS : j'ai choisi Weed pour une raison, seuls les vrais sauront)
+
+Bonne découverte !
+Microdows

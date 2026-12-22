@@ -1,0 +1,10 @@
+[Unit]
+Description=MicrodowsOS : création du compte live
+Before=display-manager.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/creer-compte-live
+
+[Install]
+WantedBy=multi-user.target

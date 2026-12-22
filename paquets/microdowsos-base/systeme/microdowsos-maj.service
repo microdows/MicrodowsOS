@@ -1,0 +1,7 @@
+[Unit]
+Description=MicrodowsOS Update : vérifier les mises à jour
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/microdowsos-verif-maj
+TimeoutStartSec=infinity

@@ -1,0 +1,24 @@
+#!/bin/bash
+# MicrodowsOS Update : vérifie les mises à jour et prévient l'utilisateur
+
+# 1. Chercher les mises à jour
+majs=$(checkupdates 2>/dev/null)
+
+# 2. S'il n'y en a pas : on s'arrête là
+[ -z "$majs" ] && exit 0
+
+# 3. Ne pas prévenir deux fois pour les mêmes mises à jour
+cache="$HOME/.cache/microdowsos/derniere-notif"
+mkdir -p "$(dirname "$cache")"
+[ -f "$cache" ] && [ "$(cat "$cache")" = "$majs" ] && exit 0
+echo "$majs" > "$cache"
+
+# 4. Envoyer la notification avec un bouton « Voir »
+nombre=$(echo "$majs" | wc -l)
+reponse=$(notify-send --app-name="MicrodowsOS Update" --icon=system-software-update \
+    --action=voir="Voir" "Mise à jour disponible" "$nombre mise(s) à jour pour MicrodowsOS.")
+
+# 5. Si on clique sur « Voir » : ouvrir les Paramètres sur la page Mises à jour
+if [ "$reponse" = "voir" ]; then
+    MICRODOWSOS_SECTION=maj qs -p "/usr/share/microdowsos/parametres/shell.qml" &
+fi

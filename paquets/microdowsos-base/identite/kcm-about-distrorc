@@ -1,0 +1,4 @@
+[General]
+LogoPath=/usr/share/microdowsos/logo.png
+UseOSReleaseVersion=true
+Variant=Version 0.1 Bêta (microdowsOS0,1)

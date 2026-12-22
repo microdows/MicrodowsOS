@@ -1,0 +1,11 @@
+#!/bin/bash
+# MicrodowsOS : crée le compte de la session live
+
+# Si le compte existe déjà, on ne fait rien
+id live &>/dev/null && exit 0
+
+# Créer le compte « live », affiché « MicrodowsOS », administrateur
+useradd -m -G wheel -c "MicrodowsOS" -s /bin/bash live
+
+# Pas de mot de passe (c'est une session de test)
+passwd -d live

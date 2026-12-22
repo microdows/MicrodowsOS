@@ -1,0 +1,9 @@
+NAME="MicrodowsOS"
+PRETTY_NAME="MicrodowsOS 0.1 Weed"
+ID=microdowsos
+ID_LIKE=arch
+BUILD_ID=0,1
+VERSION_ID=0.1
+VERSION="Weed"
+VERSION_CODENAME=weed
+LOGO=microdowsos

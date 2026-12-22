@@ -1,0 +1,56 @@
+#!/bin/bash
+# MicrodowsOS : nettoyage du système installé.
+# Lancé par Calamares DANS le nouveau système, juste après la copie du live.
+
+# ===== 1) Sécurité =====
+rm -f /etc/sudoers.d/live
+rm -f /etc/sddm.conf.d/autologin.conf
+rm -rf /etc/systemd/system/getty@tty1.service.d
+rm -f /etc/polkit-1/rules.d/49-live.rules
+passwd -l root
+
+
+# ===== 2) Compte live =====
+rm -f /etc/systemd/system/multi-user.target.wants/creer-compte-live.service
+rm -f /etc/systemd/system/creer-compte-live.service
+rm -f /usr/local/bin/creer-compte-live
+
+# ===== 3) Démarrage =====
+rm -f /etc/mkinitcpio.conf.d/archiso.conf
+cp /usr/lib/modules/*/vmlinuz /boot/vmlinuz-linux
+
+# ===== 4) Clés de pacman =====
+rm -f /etc/systemd/system/etc-pacman.d-gnupg.mount
+rm -f /etc/systemd/system/multi-user.target.wants/pacman-init.service
+rm -f /etc/systemd/system/pacman-init.service
+pacman-key --init
+pacman-key --populate
+
+
+# ===== 5) Réglages du live =====
+rm -f /etc/systemd/journald.conf.d/volatile-storage.conf
+rm -f /etc/systemd/logind.conf.d/do-not-suspend.conf
+rm -f /etc/motd
+rm -f /etc/pacman.d/hooks/uncomment-mirrors.hook
+rm -f /etc/pacman.d/hooks/zzzz99-remove-custom-hooks-from-airootfs.hook
+rm -f /etc/ssh/sshd_config.d/10-archiso.conf
+rm -f /etc/systemd/system/*/livecd-*.service /etc/systemd/system/livecd-*.service
+rm -f /etc/systemd/system/*/choose-mirror.service /etc/systemd/system/choose-mirror.service
+rm -f /usr/local/bin/choose-mirror /usr/local/bin/livecd-sound /usr/local/bin/Installation_guide
+rm -rf /usr/local/share/livecd-sound
+rm -rf /root/.automated_script.sh /root/.zlogin /root/.gnupg
+rm -f /etc/xdg/kscreenlockerrc
+
+# ===== Heure : à côté de Windows, on lit l'horloge en heure locale =====
+if [ -d /boot/efi/EFI/Microsoft ]; then
+    printf '0.0 0 0\n0\nLOCAL\n' > /etc/adjtime
+fi
+
+
+# ===== 6) Calamares =====
+rm -rf /etc/calamares
+rm -f /etc/xdg/autostart/microdowsos-installateur.desktop
+pacman -Rns --noconfirm calamares
+
+# ===== 7) Fin : le script se supprime lui-même =====
+rm -f /usr/local/bin/microdowsos-nettoyage

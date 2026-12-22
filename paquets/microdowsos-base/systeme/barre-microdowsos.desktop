@@ -1,0 +1,4 @@
+[Desktop Entry]
+Type=Application
+Name=MicrodowsOS Taskbar
+Exec=qs -p /usr/share/microdowsos/barre/shell.qml

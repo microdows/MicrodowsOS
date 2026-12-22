@@ -1,0 +1,11 @@
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Type = Package
+Target = filesystem
+Target = microdowsos-base
+
+[Action]
+Description = MicrodowsOS : mise en place de l'identité du système...
+When = PostTransaction
+Exec = /bin/sh -c 'rm -f /etc/os-release && cp /usr/share/microdowsos/os-release /etc/os-release'

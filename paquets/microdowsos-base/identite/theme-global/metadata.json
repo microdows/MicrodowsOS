@@ -1,0 +1,10 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Id": "org.microdowsos.desktop",
+        "Name": "MicrodowsOS",
+        "Description": "Le style de MicrodowsOS",
+        "Authors": [ { "Name": "Microdows" } ],
+        "Version": "0.0"
+    }
+}

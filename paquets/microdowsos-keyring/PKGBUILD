@@ -1,0 +1,13 @@
+pkgname=microdowsos-keyring
+pkgver=2026.12.22
+pkgrel=1
+pkgdesc="Clé de signature des paquets de MicrodowsOS"
+arch=('any')
+license=('custom')
+install=microdowsos-keyring.install
+source=('microdowsos.gpg' 'microdowsos-trusted' 'microdowsos-revoked')
+sha256sums=('SKIP' 'SKIP' 'SKIP')
+
+package() {
+    install -Dm644 microdowsos.gpg microdowsos-trusted microdowsos-revoked -t "$pkgdir/usr/share/pacman/keyrings/"
+}

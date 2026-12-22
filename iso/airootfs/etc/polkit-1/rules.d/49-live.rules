@@ -1,0 +1,7 @@
+// MicrodowsOS live : le compte "live" peut tout faire sans mot de passe.
+// Supprimé à l'installation par microdowsos-nettoyage.
+polkit.addRule(function(action, subject) {
+    if (subject.user == "live") {
+        return polkit.Result.YES;
+    }
+});
