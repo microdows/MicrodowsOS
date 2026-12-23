@@ -11,7 +11,7 @@ MicrodowsOS est un système d'exploitation fait maison par **Microdows**. Il est
 
 ## Télécharger
 
-L'ISO se télécharge sur **[os.microdows.fr](https://os.microdows.fr)**.
+L'ISO se télécharge sur **[os.microdows.fr](https://os.microdows.fr)**. Toutes les versions, anciennes comprises, restent disponibles sur **[os.microdows.fr/build](https://os.microdows.fr/build/)**.
 
 Elle n'est pas sur GitHub : elle fait 2,5 Go, et GitHub limite les fichiers à 2 Go.
 
@@ -24,6 +24,8 @@ Elle n'est pas sur GitHub : elle fait 2,5 Go, et GitHub limite les fichiers à 2
 | Un OS **gratuit**, **léger** (environ 5,6 Go installé) et **simple** | Disponible (0.1) |
 | Marche sur les **anciens PC**, sans **TPM 2.0** | Disponible (0.1) |
 | S'installe **seul ou à côté de Windows** | Disponible (0.1) |
+| **Ultra personnalisable** : fonds d'écran, applis épinglées, thèmes KDE (couleurs, icônes, polices) | Disponible (0.1) |
+| **Personnalisation de la barre et des îlots** (couleurs, taille, position…) | Prévu : bêtas suivantes |
 | **Glassmorphism** et nouveau style partout | Prévu : Beta 2 |
 | **Traductions** (anglais en premier) | Prévu : bêtas suivantes |
 | **Paramètres MicrodowsOS** qui remplacent ceux de KDE | Prévu : bêtas suivantes |
@@ -107,7 +109,7 @@ Tu as trouvé un bug ? Ouvre une **Issue** sur ce dépôt, avec ton modèle de P
 
 Pour être transparent :
 - **Le projet, les idées, le design, les choix et tous les tests sur de vraies machines** sont de Microdows.
-- **Le code** (barre, Paramètres, paquets, ISO) a été écrit un petit peu avec l'aide de Claude.
+- **Le code** (barre, Paramètres, paquets, ISO) a été écrit avec un petit peu avec l'aide de **Claude**.
 
 ---
 
